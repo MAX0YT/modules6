@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using author.Pages;
 
 namespace author
 {
@@ -23,6 +24,20 @@ namespace author
         public MainWindow()
         {
             InitializeComponent();
+            fr_content.Navigate(new Autho());
+        }
+
+        private void btnBack_Click(object sender, RoutedEventArgs e)
+        {
+            fr_content.GoBack();
+        }
+
+        private void frame_Content(object sender, EventArgs e)
+        {
+            if (fr_content.CanGoBack)
+                btnBack.Visibility = Visibility.Visible;
+            else
+                btnBack.Visibility = Visibility.Hidden;
         }
     }
 }

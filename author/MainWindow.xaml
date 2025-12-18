@@ -5,8 +5,18 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:author"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Mineral" Height="710" Width="1000" MinHeight = "710" MinWidth ="1000" WindowStartupLocation = "CenterScreen" Icon="/Images/icon.ico">
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="#FF76E383">
+            <Button x:Name="btnBack" Content="Назад" HorizontalAlignment="Right" Cursor="Hand" Click="btnBack_Click"/>
+            <Image HorizontalAlignment="Left" Margin="10,7,0,7" Width="45"  Source="/Images/logo.png"/>
+        </Grid>
+        <Frame x:Name="fr_content" Grid.Row="1" NavigationUIVisibility="Hidden" ContentRendered="frame_Content"/>
     </Grid>
 </Window>
+

@@ -1,0 +1,899 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище MineralsModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Countries">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="NameInRus" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="NameInEng" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Designation" Type="nvarchar" MaxLength="3" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Customers">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="TypeID" Type="int" Nullable="false" />
+    <Property Name="CountryID" Type="int" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="ContractNumber" Type="nvarchar" MaxLength="100" />
+    <Property Name="ContractDate" Type="date" />
+  </EntityType>
+  <EntityType Name="CustomerTypes">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="30" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Deliveries">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="SupplierID" Type="int" />
+    <Property Name="DeliveryDate" Type="date" Nullable="false" />
+    <Property Name="StatusID" Type="int" />
+    <Property Name="InvoiceNumber" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="DeliveryItems">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="DeliveryID" Type="int" />
+    <Property Name="MaterialID" Type="int" />
+    <Property Name="EquipmentID" Type="int" />
+    <Property Name="Quantity" Type="decimal" Precision="12" Scale="3" />
+    <Property Name="UnitPrice" Type="decimal" Precision="12" Scale="2" />
+  </EntityType>
+  <EntityType Name="DeliveryStatus">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="Departments">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="ManagerID" Type="int" />
+    <Property Name="Budget" Type="decimal" Precision="15" Scale="2" />
+    <Property Name="Location" Type="nvarchar" MaxLength="100" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="CreatedDate" Type="date" />
+  </EntityType>
+  <EntityType Name="Employees">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Surname" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Patronymic" Type="nvarchar" MaxLength="50" />
+    <Property Name="PositionID" Type="int" Nullable="false" />
+    <Property Name="DepartmentID" Type="int" />
+    <Property Name="HireDate" Type="date" />
+    <Property Name="Salary" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="Password" Type="nvarchar" MaxLength="64" />
+  </EntityType>
+  <EntityType Name="Equipment">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="SerialNumber" Type="nvarchar" MaxLength="100" />
+    <Property Name="PurchaseDate" Type="date" />
+    <Property Name="WarrantyPeriod" Type="int" />
+    <Property Name="StatusID" Type="int" />
+    <Property Name="Location" Type="nvarchar" MaxLength="100" />
+    <Property Name="PurchasePrice" Type="decimal" Precision="15" Scale="2" />
+  </EntityType>
+  <EntityType Name="EquipmentSales">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="EquipmentID" Type="int" />
+    <Property Name="CustomerID" Type="int" />
+    <Property Name="SaleDate" Type="date" Nullable="false" />
+    <Property Name="SalePrice" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="SaleReason" Type="nvarchar" MaxLength="300" />
+  </EntityType>
+  <EntityType Name="EquipmentStatus">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="30" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="300" />
+  </EntityType>
+  <EntityType Name="MaintenanceRequestPriority">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="30" Nullable="false" />
+    <Property Name="PriorityLevel" Type="int" />
+  </EntityType>
+  <EntityType Name="MaintenanceRequests">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="EquipmentID" Type="int" />
+    <Property Name="ReporterID" Type="int" />
+    <Property Name="AssignedEngineerID" Type="int" />
+    <Property Name="IssueDescription" Type="nvarchar" MaxLength="300" />
+    <Property Name="PriorityID" Type="int" />
+    <Property Name="StatusID" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="CompletedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="MaintenanceRequestStatus">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="30" Nullable="false" />
+  </EntityType>
+  <EntityType Name="MaterialCategories">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="300" />
+    <Property Name="ResponsibleDepartmentID" Type="int" />
+  </EntityType>
+  <EntityType Name="Materials">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="CategoryID" Type="int" />
+    <Property Name="UnitID" Type="int" />
+    <Property Name="CurrentStock" Type="decimal" Precision="12" Scale="3" />
+    <Property Name="MinStockLevel" Type="decimal" Precision="12" Scale="3" />
+  </EntityType>
+  <EntityType Name="MeasurementUnits">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="UnitName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="UnitSymbol" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="200" />
+  </EntityType>
+  <EntityType Name="MineralDistribution">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="MineralID" Type="int" />
+    <Property Name="DistributionDate" Type="date" Nullable="false" />
+    <Property Name="ToReserve" Type="decimal" Precision="12" Scale="3" />
+    <Property Name="ToMilitary" Type="decimal" Precision="12" Scale="3" />
+    <Property Name="ToDomestic" Type="decimal" Precision="12" Scale="3" />
+    <Property Name="ToExport" Type="decimal" Precision="12" Scale="3" />
+  </EntityType>
+  <EntityType Name="MineralExtraction">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="MineralID" Type="int" />
+    <Property Name="ExtractionDate" Type="date" Nullable="false" />
+    <Property Name="Quantity" Type="decimal" Precision="12" Scale="3" Nullable="false" />
+    <Property Name="Location" Type="nvarchar" MaxLength="100" />
+    <Property Name="ResponsibleEmployeeID" Type="int" />
+  </EntityType>
+  <EntityType Name="MineralReserves">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="MineralID" Type="int" />
+    <Property Name="Quantity" Type="decimal" Precision="12" Scale="3" Nullable="false" />
+    <Property Name="LastUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Minerals">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="300" />
+    <Property Name="UnitID" Type="int" />
+    <Property Name="CurrentPrice" Type="decimal" Precision="15" Scale="2" />
+    <Property Name="StatusID" Type="int" />
+  </EntityType>
+  <EntityType Name="MineralSales">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="CustomerID" Type="int" />
+    <Property Name="SaleDate" Type="date" Nullable="false" />
+    <Property Name="TotalAmount" Type="decimal" Precision="15" Scale="2" />
+    <Property Name="StatusID" Type="int" />
+    <Property Name="TaxID" Type="int" />
+  </EntityType>
+  <EntityType Name="MineralSaleStatus">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="MineralStatus">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="30" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="300" />
+  </EntityType>
+  <EntityType Name="Positions">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Title" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Grade" Type="nvarchar" MaxLength="10" />
+    <Property Name="DalaryMin" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="DalaryMax" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="Requirements" Type="nvarchar" MaxLength="300" />
+    <Property Name="Responsibilities" Type="nvarchar" MaxLength="300" />
+    <Property Name="IsManagement" Type="bit" />
+  </EntityType>
+  <EntityType Name="SaleItems">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="SaleID" Type="int" />
+    <Property Name="MineralID" Type="int" />
+    <Property Name="Quantity" Type="decimal" Precision="12" Scale="3" Nullable="false" />
+    <Property Name="UnitPrice" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ShiftType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="20" />
+    <Property Name="ShiftStart" Type="time" Precision="7" Nullable="false" />
+    <Property Name="ShiftEnd" Type="time" Precision="7" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Suppliers">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="IsForeign" Type="bit" Nullable="false" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="Address" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="TaxPayments">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="PaymentDate" Type="date" Nullable="false" />
+    <Property Name="Amount" Type="decimal" Precision="15" Scale="2" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="300" />
+  </EntityType>
+  <EntityType Name="WorkSchedules">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="EmployeeID" Type="int" />
+    <Property Name="WorkDate" Type="date" Nullable="false" />
+    <Property Name="ShiftStart" Type="time" Precision="7" Nullable="false" />
+    <Property Name="ShiftEnd" Type="time" Precision="7" Nullable="false" />
+    <Property Name="ShiftTypeID" Type="int" />
+  </EntityType>
+  <Association Name="FK_Customers_Countries">
+    <End Role="Countries" Type="Self.Countries" Multiplicity="0..1" />
+    <End Role="Customers" Type="Self.Customers" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Countries">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Customers">
+        <PropertyRef Name="CountryID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Customers_CustomerTypes">
+    <End Role="CustomerTypes" Type="Self.CustomerTypes" Multiplicity="1" />
+    <End Role="Customers" Type="Self.Customers" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CustomerTypes">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Customers">
+        <PropertyRef Name="TypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Deliveries_DeliveryStatus">
+    <End Role="DeliveryStatus" Type="Self.DeliveryStatus" Multiplicity="0..1" />
+    <End Role="Deliveries" Type="Self.Deliveries" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DeliveryStatus">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Deliveries">
+        <PropertyRef Name="StatusID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Deliveries_Suppliers">
+    <End Role="Suppliers" Type="Self.Suppliers" Multiplicity="0..1" />
+    <End Role="Deliveries" Type="Self.Deliveries" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Suppliers">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Deliveries">
+        <PropertyRef Name="SupplierID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DeliveryItems_Deliveries">
+    <End Role="Deliveries" Type="Self.Deliveries" Multiplicity="0..1" />
+    <End Role="DeliveryItems" Type="Self.DeliveryItems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Deliveries">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="DeliveryItems">
+        <PropertyRef Name="DeliveryID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DeliveryItems_Equipment">
+    <End Role="Equipment" Type="Self.Equipment" Multiplicity="0..1" />
+    <End Role="DeliveryItems" Type="Self.DeliveryItems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Equipment">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="DeliveryItems">
+        <PropertyRef Name="EquipmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DeliveryItems_Materials">
+    <End Role="Materials" Type="Self.Materials" Multiplicity="0..1" />
+    <End Role="DeliveryItems" Type="Self.DeliveryItems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Materials">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="DeliveryItems">
+        <PropertyRef Name="MaterialID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Departments_Employees">
+    <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+    <End Role="Departments" Type="Self.Departments" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employees">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Departments">
+        <PropertyRef Name="ManagerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Employees_Departments">
+    <End Role="Departments" Type="Self.Departments" Multiplicity="0..1" />
+    <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Departments">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Employees">
+        <PropertyRef Name="DepartmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Employees_Positions">
+    <End Role="Positions" Type="Self.Positions" Multiplicity="1" />
+    <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Positions">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Employees">
+        <PropertyRef Name="PositionID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Equipment_EquipmentStatus">
+    <End Role="EquipmentStatus" Type="Self.EquipmentStatus" Multiplicity="0..1" />
+    <End Role="Equipment" Type="Self.Equipment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="EquipmentStatus">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Equipment">
+        <PropertyRef Name="StatusID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_EquipmentSales_Customers">
+    <End Role="Customers" Type="Self.Customers" Multiplicity="0..1" />
+    <End Role="EquipmentSales" Type="Self.EquipmentSales" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customers">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="EquipmentSales">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_EquipmentSales_Equipment">
+    <End Role="Equipment" Type="Self.Equipment" Multiplicity="0..1" />
+    <End Role="EquipmentSales" Type="Self.EquipmentSales" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Equipment">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="EquipmentSales">
+        <PropertyRef Name="EquipmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MaintenanceRequests_Employees">
+    <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+    <End Role="MaintenanceRequests" Type="Self.MaintenanceRequests" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employees">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MaintenanceRequests">
+        <PropertyRef Name="ReporterID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MaintenanceRequests_Employees1">
+    <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+    <End Role="MaintenanceRequests" Type="Self.MaintenanceRequests" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employees">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MaintenanceRequests">
+        <PropertyRef Name="AssignedEngineerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MaintenanceRequests_Equipment">
+    <End Role="Equipment" Type="Self.Equipment" Multiplicity="0..1" />
+    <End Role="MaintenanceRequests" Type="Self.MaintenanceRequests" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Equipment">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MaintenanceRequests">
+        <PropertyRef Name="EquipmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MaintenanceRequests_MaintenanceRequestPriority">
+    <End Role="MaintenanceRequestPriority" Type="Self.MaintenanceRequestPriority" Multiplicity="0..1" />
+    <End Role="MaintenanceRequests" Type="Self.MaintenanceRequests" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MaintenanceRequestPriority">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MaintenanceRequests">
+        <PropertyRef Name="PriorityID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MaintenanceRequests_MaintenanceRequestStatus">
+    <End Role="MaintenanceRequestStatus" Type="Self.MaintenanceRequestStatus" Multiplicity="0..1" />
+    <End Role="MaintenanceRequests" Type="Self.MaintenanceRequests" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MaintenanceRequestStatus">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MaintenanceRequests">
+        <PropertyRef Name="StatusID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MaterialCategories_Departments">
+    <End Role="Departments" Type="Self.Departments" Multiplicity="0..1" />
+    <End Role="MaterialCategories" Type="Self.MaterialCategories" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Departments">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MaterialCategories">
+        <PropertyRef Name="ResponsibleDepartmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Materials_MaterialCategories">
+    <End Role="MaterialCategories" Type="Self.MaterialCategories" Multiplicity="0..1" />
+    <End Role="Materials" Type="Self.Materials" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MaterialCategories">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Materials">
+        <PropertyRef Name="CategoryID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Materials_MeasurementUnits">
+    <End Role="MeasurementUnits" Type="Self.MeasurementUnits" Multiplicity="0..1" />
+    <End Role="Materials" Type="Self.Materials" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MeasurementUnits">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Materials">
+        <PropertyRef Name="UnitID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MineralDistribution_Minerals">
+    <End Role="Minerals" Type="Self.Minerals" Multiplicity="0..1" />
+    <End Role="MineralDistribution" Type="Self.MineralDistribution" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Minerals">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MineralDistribution">
+        <PropertyRef Name="MineralID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MineralExtraction_Employees">
+    <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+    <End Role="MineralExtraction" Type="Self.MineralExtraction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employees">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MineralExtraction">
+        <PropertyRef Name="ResponsibleEmployeeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MineralExtraction_Minerals">
+    <End Role="Minerals" Type="Self.Minerals" Multiplicity="0..1" />
+    <End Role="MineralExtraction" Type="Self.MineralExtraction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Minerals">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MineralExtraction">
+        <PropertyRef Name="MineralID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MineralReserves_Minerals">
+    <End Role="Minerals" Type="Self.Minerals" Multiplicity="0..1" />
+    <End Role="MineralReserves" Type="Self.MineralReserves" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Minerals">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MineralReserves">
+        <PropertyRef Name="MineralID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Minerals_MeasurementUnits">
+    <End Role="MeasurementUnits" Type="Self.MeasurementUnits" Multiplicity="0..1" />
+    <End Role="Minerals" Type="Self.Minerals" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MeasurementUnits">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Minerals">
+        <PropertyRef Name="UnitID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Minerals_MineralStatus">
+    <End Role="MineralStatus" Type="Self.MineralStatus" Multiplicity="0..1" />
+    <End Role="Minerals" Type="Self.Minerals" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MineralStatus">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Minerals">
+        <PropertyRef Name="StatusID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MineralSales_Customers">
+    <End Role="Customers" Type="Self.Customers" Multiplicity="0..1" />
+    <End Role="MineralSales" Type="Self.MineralSales" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customers">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MineralSales">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MineralSales_MineralSaleStatus">
+    <End Role="MineralSaleStatus" Type="Self.MineralSaleStatus" Multiplicity="0..1" />
+    <End Role="MineralSales" Type="Self.MineralSales" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MineralSaleStatus">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MineralSales">
+        <PropertyRef Name="StatusID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MineralSales_TaxPayments">
+    <End Role="TaxPayments" Type="Self.TaxPayments" Multiplicity="0..1" />
+    <End Role="MineralSales" Type="Self.MineralSales" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TaxPayments">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="MineralSales">
+        <PropertyRef Name="TaxID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SaleItems_Minerals">
+    <End Role="Minerals" Type="Self.Minerals" Multiplicity="0..1" />
+    <End Role="SaleItems" Type="Self.SaleItems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Minerals">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SaleItems">
+        <PropertyRef Name="MineralID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SaleItems_MineralSales">
+    <End Role="MineralSales" Type="Self.MineralSales" Multiplicity="0..1" />
+    <End Role="SaleItems" Type="Self.SaleItems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MineralSales">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SaleItems">
+        <PropertyRef Name="SaleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_WorkSchedules_Employees">
+    <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+    <End Role="WorkSchedules" Type="Self.WorkSchedules" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employees">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="WorkSchedules">
+        <PropertyRef Name="EmployeeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_WorkSchedules_ShiftType">
+    <End Role="ShiftType" Type="Self.ShiftType" Multiplicity="0..1" />
+    <End Role="WorkSchedules" Type="Self.WorkSchedules" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ShiftType">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="WorkSchedules">
+        <PropertyRef Name="ShiftTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище MineralsModelContainer">
+    <EntitySet Name="Countries" EntityType="Self.Countries" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Customers" EntityType="Self.Customers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CustomerTypes" EntityType="Self.CustomerTypes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Deliveries" EntityType="Self.Deliveries" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DeliveryItems" EntityType="Self.DeliveryItems" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DeliveryStatus" EntityType="Self.DeliveryStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Departments" EntityType="Self.Departments" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Employees" EntityType="Self.Employees" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Equipment" EntityType="Self.Equipment" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="EquipmentSales" EntityType="Self.EquipmentSales" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="EquipmentStatus" EntityType="Self.EquipmentStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MaintenanceRequestPriority" EntityType="Self.MaintenanceRequestPriority" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MaintenanceRequests" EntityType="Self.MaintenanceRequests" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MaintenanceRequestStatus" EntityType="Self.MaintenanceRequestStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MaterialCategories" EntityType="Self.MaterialCategories" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Materials" EntityType="Self.Materials" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MeasurementUnits" EntityType="Self.MeasurementUnits" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MineralDistribution" EntityType="Self.MineralDistribution" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MineralExtraction" EntityType="Self.MineralExtraction" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MineralReserves" EntityType="Self.MineralReserves" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Minerals" EntityType="Self.Minerals" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MineralSales" EntityType="Self.MineralSales" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MineralSaleStatus" EntityType="Self.MineralSaleStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MineralStatus" EntityType="Self.MineralStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Positions" EntityType="Self.Positions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SaleItems" EntityType="Self.SaleItems" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ShiftType" EntityType="Self.ShiftType" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Suppliers" EntityType="Self.Suppliers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TaxPayments" EntityType="Self.TaxPayments" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="WorkSchedules" EntityType="Self.WorkSchedules" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Customers_Countries" Association="Self.FK_Customers_Countries">
+      <End Role="Countries" EntitySet="Countries" />
+      <End Role="Customers" EntitySet="Customers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Customers_CustomerTypes" Association="Self.FK_Customers_CustomerTypes">
+      <End Role="CustomerTypes" EntitySet="CustomerTypes" />
+      <End Role="Customers" EntitySet="Customers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Deliveries_DeliveryStatus" Association="Self.FK_Deliveries_DeliveryStatus">
+      <End Role="DeliveryStatus" EntitySet="DeliveryStatus" />
+      <End Role="Deliveries" EntitySet="Deliveries" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Deliveries_Suppliers" Association="Self.FK_Deliveries_Suppliers">
+      <End Role="Suppliers" EntitySet="Suppliers" />
+      <End Role="Deliveries" EntitySet="Deliveries" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DeliveryItems_Deliveries" Association="Self.FK_DeliveryItems_Deliveries">
+      <End Role="Deliveries" EntitySet="Deliveries" />
+      <End Role="DeliveryItems" EntitySet="DeliveryItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DeliveryItems_Equipment" Association="Self.FK_DeliveryItems_Equipment">
+      <End Role="Equipment" EntitySet="Equipment" />
+      <End Role="DeliveryItems" EntitySet="DeliveryItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DeliveryItems_Materials" Association="Self.FK_DeliveryItems_Materials">
+      <End Role="Materials" EntitySet="Materials" />
+      <End Role="DeliveryItems" EntitySet="DeliveryItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Departments_Employees" Association="Self.FK_Departments_Employees">
+      <End Role="Employees" EntitySet="Employees" />
+      <End Role="Departments" EntitySet="Departments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Employees_Departments" Association="Self.FK_Employees_Departments">
+      <End Role="Departments" EntitySet="Departments" />
+      <End Role="Employees" EntitySet="Employees" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Employees_Positions" Association="Self.FK_Employees_Positions">
+      <End Role="Positions" EntitySet="Positions" />
+      <End Role="Employees" EntitySet="Employees" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Equipment_EquipmentStatus" Association="Self.FK_Equipment_EquipmentStatus">
+      <End Role="EquipmentStatus" EntitySet="EquipmentStatus" />
+      <End Role="Equipment" EntitySet="Equipment" />
+    </AssociationSet>
+    <AssociationSet Name="FK_EquipmentSales_Customers" Association="Self.FK_EquipmentSales_Customers">
+      <End Role="Customers" EntitySet="Customers" />
+      <End Role="EquipmentSales" EntitySet="EquipmentSales" />
+    </AssociationSet>
+    <AssociationSet Name="FK_EquipmentSales_Equipment" Association="Self.FK_EquipmentSales_Equipment">
+      <End Role="Equipment" EntitySet="Equipment" />
+      <End Role="EquipmentSales" EntitySet="EquipmentSales" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MaintenanceRequests_Employees" Association="Self.FK_MaintenanceRequests_Employees">
+      <End Role="Employees" EntitySet="Employees" />
+      <End Role="MaintenanceRequests" EntitySet="MaintenanceRequests" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MaintenanceRequests_Employees1" Association="Self.FK_MaintenanceRequests_Employees1">
+      <End Role="Employees" EntitySet="Employees" />
+      <End Role="MaintenanceRequests" EntitySet="MaintenanceRequests" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MaintenanceRequests_Equipment" Association="Self.FK_MaintenanceRequests_Equipment">
+      <End Role="Equipment" EntitySet="Equipment" />
+      <End Role="MaintenanceRequests" EntitySet="MaintenanceRequests" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MaintenanceRequests_MaintenanceRequestPriority" Association="Self.FK_MaintenanceRequests_MaintenanceRequestPriority">
+      <End Role="MaintenanceRequestPriority" EntitySet="MaintenanceRequestPriority" />
+      <End Role="MaintenanceRequests" EntitySet="MaintenanceRequests" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MaintenanceRequests_MaintenanceRequestStatus" Association="Self.FK_MaintenanceRequests_MaintenanceRequestStatus">
+      <End Role="MaintenanceRequestStatus" EntitySet="MaintenanceRequestStatus" />
+      <End Role="MaintenanceRequests" EntitySet="MaintenanceRequests" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MaterialCategories_Departments" Association="Self.FK_MaterialCategories_Departments">
+      <End Role="Departments" EntitySet="Departments" />
+      <End Role="MaterialCategories" EntitySet="MaterialCategories" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Materials_MaterialCategories" Association="Self.FK_Materials_MaterialCategories">
+      <End Role="MaterialCategories" EntitySet="MaterialCategories" />
+      <End Role="Materials" EntitySet="Materials" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Materials_MeasurementUnits" Association="Self.FK_Materials_MeasurementUnits">
+      <End Role="MeasurementUnits" EntitySet="MeasurementUnits" />
+      <End Role="Materials" EntitySet="Materials" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MineralDistribution_Minerals" Association="Self.FK_MineralDistribution_Minerals">
+      <End Role="Minerals" EntitySet="Minerals" />
+      <End Role="MineralDistribution" EntitySet="MineralDistribution" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MineralExtraction_Employees" Association="Self.FK_MineralExtraction_Employees">
+      <End Role="Employees" EntitySet="Employees" />
+      <End Role="MineralExtraction" EntitySet="MineralExtraction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MineralExtraction_Minerals" Association="Self.FK_MineralExtraction_Minerals">
+      <End Role="Minerals" EntitySet="Minerals" />
+      <End Role="MineralExtraction" EntitySet="MineralExtraction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MineralReserves_Minerals" Association="Self.FK_MineralReserves_Minerals">
+      <End Role="Minerals" EntitySet="Minerals" />
+      <End Role="MineralReserves" EntitySet="MineralReserves" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Minerals_MeasurementUnits" Association="Self.FK_Minerals_MeasurementUnits">
+      <End Role="MeasurementUnits" EntitySet="MeasurementUnits" />
+      <End Role="Minerals" EntitySet="Minerals" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Minerals_MineralStatus" Association="Self.FK_Minerals_MineralStatus">
+      <End Role="MineralStatus" EntitySet="MineralStatus" />
+      <End Role="Minerals" EntitySet="Minerals" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MineralSales_Customers" Association="Self.FK_MineralSales_Customers">
+      <End Role="Customers" EntitySet="Customers" />
+      <End Role="MineralSales" EntitySet="MineralSales" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MineralSales_MineralSaleStatus" Association="Self.FK_MineralSales_MineralSaleStatus">
+      <End Role="MineralSaleStatus" EntitySet="MineralSaleStatus" />
+      <End Role="MineralSales" EntitySet="MineralSales" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MineralSales_TaxPayments" Association="Self.FK_MineralSales_TaxPayments">
+      <End Role="TaxPayments" EntitySet="TaxPayments" />
+      <End Role="MineralSales" EntitySet="MineralSales" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SaleItems_Minerals" Association="Self.FK_SaleItems_Minerals">
+      <End Role="Minerals" EntitySet="Minerals" />
+      <End Role="SaleItems" EntitySet="SaleItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SaleItems_MineralSales" Association="Self.FK_SaleItems_MineralSales">
+      <End Role="MineralSales" EntitySet="MineralSales" />
+      <End Role="SaleItems" EntitySet="SaleItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK_WorkSchedules_Employees" Association="Self.FK_WorkSchedules_Employees">
+      <End Role="Employees" EntitySet="Employees" />
+      <End Role="WorkSchedules" EntitySet="WorkSchedules" />
+    </AssociationSet>
+    <AssociationSet Name="FK_WorkSchedules_ShiftType" Association="Self.FK_WorkSchedules_ShiftType">
+      <End Role="ShiftType" EntitySet="ShiftType" />
+      <End Role="WorkSchedules" EntitySet="WorkSchedules" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

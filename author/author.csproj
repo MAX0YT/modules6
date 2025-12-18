@@ -35,8 +35,17 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
@@ -55,6 +64,129 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Models\Countries.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Customers.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CustomerTypes.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Deliveries.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeliveryItems.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DeliveryStatus.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Departments.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Employees.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Equipment.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EquipmentSales.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EquipmentStatus.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MaintenanceRequestPriority.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MaintenanceRequests.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MaintenanceRequestStatus.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MaterialCategories.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Materials.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MeasurementUnits.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MineralDistribution.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MineralExtraction.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MineralReserves.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Minerals.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Minerals.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Minerals.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Minerals.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Minerals.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Minerals1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MineralSales.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MineralSaleStatus.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MineralStatus.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Positions.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SaleItems.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ShiftType.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Suppliers.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sysdiagrams.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TaxPayments.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\WorkSchedules.cs">
+      <DependentUpon>Minerals.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AddEditUserPage.xaml.cs">
+      <DependentUpon>AddEditUserPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin.xaml.cs">
+      <DependentUpon>Admin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Services\CapchaGenerator.cs" />
+    <Compile Include="Services\Hash.cs" />
+    <Compile Include="Services\Helper.cs" />
+    <Compile Include="Services\User.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -67,15 +199,32 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Pages\AddEditUserPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\Admin.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\Autho.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\Client.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Pages\Autho.xaml.cs">
+      <DependentUpon>Autho.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Client.xaml.cs">
+      <DependentUpon>Client.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -84,8 +233,17 @@
     </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EntityDeploy Include="Models\Minerals.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Minerals.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\Minerals.edmx.diagram">
+      <DependentUpon>Minerals.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -94,5 +252,28 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\icon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\user.png" />
+    <Content Include="Models\Minerals.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Minerals.edmx</DependentUpon>
+      <LastGenOutput>Minerals.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\Minerals.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Minerals.edmx</DependentUpon>
+      <LastGenOutput>Minerals1.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
